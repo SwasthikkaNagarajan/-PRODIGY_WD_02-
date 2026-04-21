@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Stopwatch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="stopwatch-bg">
+
+<div class="profile">
+<h3 id="user"></h3>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+<h1>⏱ Stopwatch</h1>
+
+<div class="circle">
+<span id="display">00:00:00</span>
+</div>
+
+<button onclick="start()">Start</button>
+<button onclick="pause()">Pause</button>
+<button onclick="reset()">Reset</button>
+<button onclick="lap()">Lap</button>
+
+<ul id="laps"></ul>
+
+</div>
+
+<script>
+
+document.getElementById("user").innerText =
+"Welcome " + localStorage.getItem("username");
+
+/* Stopwatch Logic */
+let time=0;
+let timer=null;
+
+const display=document.getElementById("display");
+const laps=document.getElementById("laps");
+
+function update(){
+let h=Math.floor(time/3600);
+let m=Math.floor((time%3600)/60);
+let s=time%60;
+
+display.innerText=
+String(h).padStart(2,'0')+":"+
+String(m).padStart(2,'0')+":"+
+String(s).padStart(2,'0');
+}
+
+function start(){
+if(timer) return;
+timer=setInterval(()=>{
+time++;
+update();
+},1000);
+}
+
+function pause(){
+clearInterval(timer);
+timer=null;
+}
+
+function reset(){
+pause();
+time=0;
+update();
+laps.innerHTML="";
+}
+
+function lap(){
+let li=document.createElement("li");
+li.innerText=display.innerText;
+laps.appendChild(li);
+}
+
+function logout(){
+localStorage.clear();
+window.location="login.html";
+}
+</script>
+
+</body>
+</html>

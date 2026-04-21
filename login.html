@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-bg">
+
+<div class="login-card">
+<h1>⏱ Stopwatch App</h1>
+
+<input type="text" id="name" placeholder="Enter Your Name">
+<input type="text" id="role" placeholder="Role / Student / Developer">
+
+<button onclick="startApp()">Start Stopwatch</button>
+
+</div>
+
+<script>
+function startApp(){
+let name=document.getElementById("name").value;
+let role=document.getElementById("role").value;
+
+if(name===""){
+alert("Enter Name");
+return;
+}
+
+localStorage.setItem("username",name);
+localStorage.setItem("role",role);
+
+window.location.href="stopwatch.html";
+}
+</script>
+
+</body>
+</html>

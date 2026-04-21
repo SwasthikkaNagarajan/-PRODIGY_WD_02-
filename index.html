@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch Web Application</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⏱ Stopwatch</h1>
+
+<!-- Circular Stopwatch -->
+<div class="circle">
+    <span id="display">00:00:00</span>
+</div>
+
+<!-- Buttons -->
+<div class="buttons">
+<button onclick="start()">Start</button>
+<button onclick="pause()">Pause</button>
+<button onclick="reset()">Reset</button>
+<button onclick="lap()">Lap</button>
+</div>
+
+<!-- Extra Controls -->
+<div class="extras">
+<button onclick="toggleMode()">🌙 Mode</button>
+<select onchange="changeTheme(this.value)">
+<option value="default">Default</option>
+<option value="blue">Blue</option>
+<option value="pink">Pink</option>
+<option value="green">Green</option>
+</select>
+
+<button onclick="downloadLaps()">Download Laps</button>
+</div>
+
+<h3>Lap Records</h3>
+<ul id="laps"></ul>
+
+</div>
+
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>

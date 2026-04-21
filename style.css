@@ -1,0 +1,147 @@
+/* ======================
+   RESET
+======================*/
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins, sans-serif;
+}
+
+/* ======================
+   BODY CENTER ALIGN
+======================*/
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* ======================
+   SAME BACKGROUND
+======================*/
+
+.login-bg,
+.stopwatch-bg{
+
+background:
+linear-gradient(rgba(0,0,0,0.65),
+rgba(0,0,0,0.65)),
+url("https://images.unsplash.com/photo-1501139083538-0139583c060f");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+animation:zoom 20s infinite alternate;
+}
+
+/* Background animation */
+@keyframes zoom{
+0%{background-size:100%;}
+100%{background-size:115%;}
+}
+
+/* ======================
+   GLASS CARD
+======================*/
+
+.container,
+.login-card{
+width:350px;
+padding:35px;
+text-align:center;
+
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(18px);
+border-radius:20px;
+
+box-shadow:0 0 40px rgba(0,0,0,0.6);
+}
+
+/* ======================
+   INPUT
+======================*/
+input{
+width:90%;
+padding:12px;
+margin:10px;
+border:none;
+border-radius:10px;
+}
+
+/* ======================
+   BUTTONS
+======================*/
+button{
+padding:10px 18px;
+margin:6px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* ======================
+   STOPWATCH CIRCLE
+======================*/
+.circle{
+width:220px;
+height:220px;
+border-radius:50%;
+border:7px solid white;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:20px auto;
+font-size:32px;
+font-weight:bold;
+
+box-shadow:
+0 0 20px white,
+inset 0 0 20px white;
+}
+
+/* ======================
+   PROFILE BAR
+======================*/
+.profile{
+position:absolute;
+top:20px;
+left:20px;
+}
+
+/* ======================
+   LAP LIST
+======================*/
+ul{
+list-style:none;
+max-height:150px;
+overflow:auto;
+padding:0;
+}
+
+ul li{
+background:rgba(255,255,255,0.15);
+margin:5px;
+padding:8px;
+border-radius:8px;
+}
+
+/* ======================
+   MOBILE
+======================*/
+@media(max-width:500px){
+.container,
+.login-card{
+width:90%;
+}
+}
